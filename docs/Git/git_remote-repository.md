@@ -1,9 +1,9 @@
 ---
-sidebar_position: 12
-sidebar_label: 遠端操作
+sidebar_position: 13
+sidebar_label: 遠端儲存庫
 ---
 
-# 遠端操作
+# 遠端儲存庫
 
 ## 建立與管理連線
 
