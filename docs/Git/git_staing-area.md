@@ -21,21 +21,37 @@ git add . # 或是 git add -A
 
 ## 索引移除與搬移
 
-### git mv / git rm
+### git rm
 
-與 Linux 的指令一樣功能，只是如果已被 Git 所追蹤，則需要(以 mv 為例)
+刪除與取消追蹤
 
-1. 刪除了該檔案
-2. 新增未追蹤檔案
-3. 加入暫存區
-   此時 Git 才可以推斷為改名的動作。<br />
-   而 `git mv` / `git rm`，則是將這一些操作直接處理至暫存區。
+```shell
+# 僅取消追蹤，保留本機檔案
+git rm --cached <file>
+
+# 徹底刪除檔案(工作區 + 暫存區)
+git rm <file>
+
+```
+
+### git mv
+
+```shell
+# 重新命名
+git mv <old_name> <new_name>
+
+# 移動
+git mv <file> <target_folder>
+```
 
 :::note
 
+#### 大小寫更名
+
+MacOS 預設系統不區分大小寫。如果直接使用 linux 的 `mv` 來改名，Git 不會偵測到變更。故使用 git mv 確保可以產生異動
+
 ```shell
-# 搭配 --cached，則是告訴 Git，只從追蹤清單中移除，但保留我電腦上的實體檔案
-git rm --cached
+git mv index.js Index.js
 ```
 
 :::
