@@ -101,7 +101,7 @@ git fetch
 git fetch github
 
 # 同步刪除本機那些已經在遠端被刪除的分支
-git fetch --p
+git fetch -p
 # 預設開啟自動清理，-p 為 --prune 的縮寫
 ```
 
