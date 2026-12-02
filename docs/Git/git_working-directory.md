@@ -21,17 +21,18 @@ git status -s
 
 ### git diff
 
-比較現有檔案修改前後的差異
+比對現有檔案修改前後的差異
 
 ```shell
 git diff
 
 # 當檔案已經加入暫存區，就要帶 --staged 參數才可以檢視差異
-git diff --staged # 或是 git diff --cached
+# 或是 git diff --cached
+git diff --staged
 ```
 
 :::note
-git diff 是比較現有檔案，變更前後的差異。故如果是全新檔案，因為還沒被 Git 追蹤，則不會在 git diff 顯示
+git diff 是比對現有檔案，變更前後的差異。如果是全新檔案，因為還沒被 Git 追蹤，則不會在 git diff 顯示
 :::
 
 ## 變更還原與清理
@@ -41,11 +42,13 @@ git diff 是比較現有檔案，變更前後的差異。故如果是全新檔�
 捨棄檔案變更，或是將檔案移出暫存區
 
 ```shell
-# 捨棄本積修改
-git restore <檔案名稱> # 或 git checkout -- <檔案名稱>
+# 捨棄本機修改
+# 或 git checkout -- <檔案名稱>
+git restore <檔案名稱>
 
 # 移出暫存區
-git restore --staged <檔案名稱> # 或 git reset HEAD <檔案名稱>
+# 或 git reset HEAD <檔案名稱>
+git restore --staged <檔案名稱>
 ```
 
 :::note
@@ -53,6 +56,64 @@ git restore --staged <檔案名稱> # 或 git reset HEAD <檔案名稱>
 :::
 
 ### git clean
+
+用來刪除目錄中未被 Git 追蹤的檔案與資料夾。<br />
+會有兩種維度的參數：
+
+#### 參數
+
+- `-n`: 只預覽，不刪除
+- `-f`: 強制執行刪除
+- `-i`: 進入互動選單來手動挑選刪除項目
+- `-d`: 連同未追蹤的資料夾一起清(預設不清資料夾)
+- `-x`: 連 .gitignore 忽略的檔案一起清
+- `-X`: 只清 .gitignore 忽略的檔案(保留新建還沒 `git add` 的檔案)
+- `-e`: 忽略規則
+
+:::note
+因為 `-x` 與 `-X` 會與 .gitignore 相關，而有些檔案雖然忽略但不能刪除。例如 `.env`，<br />
+此時就可以用 `-e` 來忽略掉這些檔案
+
+```shell
+# -x 是連 .gitignore 檔案一起清，所以是要忽略
+git clean -fdx -e '.env*' -e '*.log'
+
+# -X 是只清 .gitignore 忽略的檔案，這時是要排除掉
+git clean -fdX -e '!.env*' -e '!*.log'
+```
+
+:::
+
+:::danger
+git clean 會直接將檔案刪除(不會進垃圾桶)，而且因為未被追蹤，故沒有歷史可以復原。<br />
+刪除前請先加上 `-n` 確認。
+:::
+
+```shell
+# 先預覽有哪些要刪除的檔案
+git clean -n
+
+# 確認後連同未追蹤的檔案資料夾一併刪除
+git clean -fd
+
+# 刪除特定路徑下未追蹤檔案與資料夾
+git clean -fd <路徑>
+```
+
+:::note
+
+#### 重置工作區
+
+想要回到最新 commit 狀態
+
+```shell
+# 把已追蹤的檔案強制退回 HEAD 狀態
+git reset --hard HEAD
+# 未追蹤檔案與資料夾清空
+git clean -fd
+```
+
+:::
 
 ### .gitignore
 
