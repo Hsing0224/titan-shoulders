@@ -31,7 +31,6 @@ git rm --cached <file>
 
 # 徹底刪除檔案(工作區 + 暫存區)
 git rm <file>
-
 ```
 
 ### git mv
