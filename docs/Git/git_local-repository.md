@@ -394,7 +394,7 @@ git reset 的退回上一個 commit 是使用 `git reset HEAD^`，為什麼 git 
 這差別在兩個指令的語意：
 
 - git reset: 時光機，將 HEAD 回到哪一個 commit，故如果要回到前一個之前，是要跳到倒數第二個。
-- git revert: 把目標 commit 做反向操作。故回到上一個 commit，則是將最新的 commit 做反向操作。
+- git revert: 把目標 commit 做反向操作。所以要回到上一個 commit，則是將最新的 commit 做反向操作。
   :::
 
 #### 連續 revert
