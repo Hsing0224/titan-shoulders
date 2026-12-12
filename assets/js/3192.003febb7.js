@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunktitan_shoulders=globalThis.webpackChunktitan_shoulders||[]).push([[3192],{3192(e,s,t){t.d(s,{createArchitectureServices:()=>a.S});var a=t(4549);t(184)}}]);

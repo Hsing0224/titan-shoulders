@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunktitan_shoulders=globalThis.webpackChunktitan_shoulders||[]).push([[6236],{6236(e,s,a){a.d(s,{createCynefinServices:()=>t.t});var t=a(9760);a(184)}}]);
