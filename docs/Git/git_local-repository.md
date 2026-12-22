@@ -357,6 +357,50 @@ rebase 會重寫歷史(Commit ID 會被改變)，觸發改變 Commit ID 計算�
 
 ### git cherry-pick
 
+將其他分支一個或多個 Commit 的變更內容複製到目前分支。
+
+```shell
+# 取單一 Commit
+git cherry-pick <Commit ID>
+
+# 取多個 Commit，建議由舊到新排列，減少程式碼衝突
+git cherry-pick <Comm ID 1> <Comm ID 2> <Comm ID 3>
+
+# 假設 Commit 舊到新為 A -> B -> C -> D
+# 連續多個
+git cherry-pick B..D
+
+# 連續多個且含 B
+git cherry-pick B^..D
+```
+
+#### 參數
+
+- `-x`: 自動在結尾加上一行 (cherry picked from commit `<原始Hash>`)，以利追查
+- `-n` 或 `--no-commit`: 先套用至暫存區，不自動建立 Commit
+- `-e`: 建立 Commit 前開啟文字編輯器改 Commit 訊息
+- `-ff`: Fast-forward，當所在的分支最新節點 HEAD，為要取 Commit 的父節點(目標分支由這個節點開分支出去)，可以使用此參數，不會額外產生新的 Commit ID
+
+:::note title="發生衝突並解完時"
+
+```shell
+git add src/app.ts
+
+# 繼續進行 cherry-pick
+git cherry-pick --continue
+
+# 捨棄當前的 Commit，往下一個繼續
+git cherry-pick --skip
+
+# 退出，保留已經取好的 Commit，當下有衝突的 Commit 會在暫存區
+git cherry-pick --quit
+
+# 放棄 cherry-pick，回到尚未開始的狀態
+git cherry-pick --abort
+```
+
+:::
+
 ## 退回、救援與儲藏
 
 ### git reset
@@ -368,7 +412,7 @@ rebase 會重寫歷史(Commit ID 會被改變)，觸發改變 Commit ID 計算�
 git reset HEAD^
 # git reset HEAD~1
 
-# 回至某個 commit id
+# 回至某個 Commit ID
 git reset 1a2b3c4
 ```
 
@@ -378,7 +422,7 @@ git reset 有三個參數，來決定執行指令後程式碼的處理方法
 
 - `--mixed`: 預設值。清空暫存區，但保留檔案變更。
 - `--soft`: 保留暫存區和檔案變更。
-- `--hard`: 捨棄暫存區與檔案變更，等於直接回到該 commit id 的狀態。
+- `--hard`: 捨棄暫存區與檔案變更，等於直接回到該 Commit ID 的狀態。
 
 ### git revert
 
