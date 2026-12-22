@@ -13,7 +13,7 @@ description: Decorator
 或是將 `Component` 封裝成 `Module` 時， `*.module.ts` 會有對應的設定。
 
 ::: tip
-Angular 15 後，可將  `Component` 設定 `standalone: true`，即可直接在 `Component` import 所需的 `Component` 來使用。
+Angular 15 後，可將 `Component` 設定 `standalone: true`，即可直接在 `Component` import 所需的 `Component` 來使用。
 :::
 
 ```typescript app.module.ts
@@ -114,9 +114,11 @@ standalone、import 為 Angular 15 後的設定
 :::
 
 ### standalone
+
 將 Component 直接 export 給其他 Component 能夠使用，減少對於 ngModule 的依賴。
 
 ### import
+
 可 import 其他 Component 來使用。
 
 ## @Input
@@ -125,7 +127,8 @@ standalone、import 為 Angular 15 後的設定
 
 ```typescript child.component.ts
 export class ChildComponent {
-  @Input() fontSize: number = 16; // 可以給予預設值
+  // 可以給予預設值
+  @Input() fontSize: number = 16;
 }
 ```
 
@@ -156,7 +159,8 @@ export class ChildComponent {
 ```typescript child.component.ts
 export class ChildComponent {
   constructor(@Attribute("fontSize") fontSize: number) {
-    this.fontSize = fontSize || 16; // 可以給予預設值
+    // 可以給予預設值
+    this.fontSize = fontSize || 16;
   }
 }
 ```
@@ -175,7 +179,8 @@ export class ChildComponent {
 
   sizeChangeHandler(value: number) {
     this.size = value;
-    this.sizeChange.emit(this.size); // 發出訊號
+    // 發出訊號
+    this.sizeChange.emit(this.size);
   }
 }
 ```

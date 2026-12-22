@@ -52,7 +52,9 @@ ls -la | grep ".js"
 - `>>`: 新增至檔案最後一行
 
 ```shell
-echo "hello" > out.text # 檔案內容會只有輸入的內容
+# 檔案內容會只有輸入的內容
+echo "hello" > out.text
+
 echo "world" >> out.text
 ```
 
@@ -63,8 +65,11 @@ echo "world" >> out.text
 ```shell
 alias ll="ls -la"
 alias gs="git status"
-alias # 顯示全部別名
-unalias ll # unalias 為取消
+# 顯示全部別名
+alias
+
+# unalias 為取消
+unalias ll
 ```
 
 ### 自定義函式

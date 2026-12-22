@@ -45,7 +45,9 @@ class ExampleClass {
   @Input age: number;
   ngOnChanges(changes: SimpleChanges) {
     console.log(`現在的數值為 ${changes.age.currentValue}`);
-    console.log(`第一次變更嗎： ${changes.age.firstChange}`); // 初始化為 true
+    console.log(`第一次變更嗎： ${changes.age.firstChange}`);
+    // 初始化為 true
+
     console.log(`前一次的數值為： ${changes.age.previousValue}`);
 
     if (changes["age"]) {
@@ -62,7 +64,8 @@ class ExampleClass {
 ```TypeScript
 changeSize(value: number): void {
   this.font.size += value;
-  this.font = {...this.font}; // 將 font 賦予一個新的參考位置
+  // 將 font 賦予一個新的參考位置
+  this.font = {...this.font};
 }
 ```
 

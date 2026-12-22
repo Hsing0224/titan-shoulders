@@ -15,15 +15,18 @@ description: IntersectionObserver
 ```javascript
 const observer = new IntersectionObserver(
   (entries, observer) => {
-    console.log(entries); // [IntersectionObserverEntry]
-    console.log(observer); // [object IntersectionObserver]
+    console.log(entries);
+    // [IntersectionObserverEntry]
+
+    console.log(observer);
+    // [object IntersectionObserver]
   },
   {
     // options
     root: null,
     rootMargin: "0px",
     thresholds: 1.0,
-  }
+  },
 );
 ```
 
@@ -199,8 +202,12 @@ top + height = window.innerHeight
 經過思考後，我認為可以搭配 threshold 來讓觀察者在一個比例時觸發，我是以觀察對象的每 10% 做一個觸發，利用 IntersectionObserver 提供的 method 來判斷他是否已在視窗設定的觸發值，進而達成需求。
 
 ```javascript
-const toggle = false; // 是否讓.show可以來回觸發
-const triggerPoint = 0.25; // 畫面多少百分比來觸發
+// 是否讓.show 可以來回觸發
+const toggle = false;
+
+// 畫面多少百分比來觸發
+const triggerPoint = 0.25;
+
 const thresholdPoint = (length) => {
   const thresholdArray = [];
   for (let i = 0; i <= length; i++) {

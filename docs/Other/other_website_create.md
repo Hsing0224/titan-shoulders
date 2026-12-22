@@ -177,9 +177,15 @@ jobs:
 ```yml
 - name: Send LINE Message API
   env:
-    CHANNEL_ACCESS_TOKEN: ${{ secrets.CHANNEL_ACCESS_TOKEN }} # LINE Messaging API 的存取權杖
-    GITHUB_ACTOR: ${{ github.actor }} # 哪位使用者觸發了這次部署
-    LINE_ID: ${{ secrets.LINE_ID }} # 要推播的 LINE ID
+    # LINE Messaging API 的存取權杖
+    CHANNEL_ACCESS_TOKEN: ${{ secrets.CHANNEL_ACCESS_TOKEN }}
+
+    # 哪位使用者觸發了這次部署
+    GITHUB_ACTOR: ${{ github.actor }}
+
+    # 要推播的 LINE ID
+    LINE_ID: ${{ secrets.LINE_ID }}
+
   run: |
     json_payload='{
       "to": "'"${LINE_ID}"'",
@@ -214,8 +220,12 @@ LINE 官方在 2025/3/31 關閉 LINE notify 服務，可改用 LINE Message API 
 發送 LINE Notify 通知
 - name: Send LINE Notify
   env:
-    LINE_NOTIFY_TOKEN: ${{ secrets.LINE_NOTIFY_TOKEN }} # LINE notify 的存取權杖
-    GITHUB_ACTOR: ${{ github.actor }} # 哪位使用者觸發了這次部署
+    # LINE notify 的存取權杖
+    LINE_NOTIFY_TOKEN: ${{ secrets.LINE_NOTIFY_TOKEN }}
+
+    # 哪位使用者觸發了這次部署
+    GITHUB_ACTOR: ${{ github.actor }}
+
   run: |
     curl -X POST https://notify-api.line.me/api/notify \
     -H "Authorization: Bearer $LINE_NOTIFY_TOKEN" \

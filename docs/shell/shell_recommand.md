@@ -18,23 +18,31 @@ sidebar_label: 推薦套件
 為 [ls](/docs/shell/shell_common#ls) 的加強版，提供更好的色彩和圖示，並整合 Git 狀態顯示。
 
 ```shell
-alias ls="eza --icons"                  # 基礎列表並顯示圖示
-alias ll="eza -lh --icons --git"        # 列表模式、人類可讀容量、顯示 Git 狀態
-alias la="eza -lah --icons --git"       # 包含隱藏檔案
+# 基礎列表並顯示圖示
+alias ls="eza --icons"
 
-強化版 tree 函式
+# 列表模式、人類可讀容量、顯示 Git 狀態
+alias ll="eza -lh --icons --git"
+
+# 包含隱藏檔案
+alias la="eza -lah --icons --git"
+
+# 強化版 tree 函式
 tree() {
-  如果第一個參數是 "all"，則不限制階層（全顯示）
+  # 如果第一個參數是 "all"，則不限制階層（全顯示）
   if [ "$1" = "all" ]; then
-    shift # 移除 'all' 參數，保留後續可能輸入的目錄
+    # 第一個參數為 "all" 時，透過 shift 移除該參數，不限制 --level 完整展開
+    shift
     eza --tree --icons "$@"
-  如果第一個參數是純數字，則將其設為顯示階層
+
   elif [[ "$1" =~ ^[0-9]+$ ]]; then
+    # 第一個參數為純數字時，將其存為展開層級，透過 shift 移除後將剩餘參數傳給 eza
     local level=$1
-    shift # 移除數字參數
+    shift
     eza --tree --icons --level="$level" "$@"
-  預設情況：顯示 2 層
+
   else
+    # 未指定層級（或第一個參數即為路徑 / flag）時，預設展開 2 層並保留所有參數
     eza --tree --icons --level=2 "$@"
   fi
 }
@@ -49,7 +57,8 @@ tree() {
 為 [cd](/docs/shell/shell_common#cd) 的功能擴充版，可進行模糊搜尋來前往以前訪問過的目錄
 
 ```shell
-z pro cms # 會跳到路徑中同時包含 pro (projects) 和 cms 的目錄
+# 會跳到路徑中同時包含 pro (projects) 和 cms 的目錄
+z pro cms
 ```
 
 #### 互動介面
@@ -75,9 +84,14 @@ ripgrep 的縮寫，為 [grep](/docs/shell/shell_common#grep) 的加強版，且
 互動式模糊搜尋(fuzzy finder)工具，可以快速搜尋和選擇清單內容。他本身是個 filter，且可以把結果利用 `pipe` 給 fzf。
 
 ```shell
-ls | fzf # 可以互動選擇下一層
-code $(fzf) # 把 fzf 選擇的結果當作參數傳給其他指令
-fzf -m # 多選模式，按 Tab 選擇， Enter 送出
+# 可以互動選擇下一層
+ls | fzf
+
+# 把 fzf 選擇的結果當作參數傳給其他指令
+code $(fzf)
+
+# 多選模式，按 Tab 選擇， Enter 送出
+fzf -m
 ```
 
 #### 預設值調整
@@ -131,11 +145,20 @@ $(brew --prefix)/opt/fzf/install
 - `Option + C` / `Alt + C`：開啟目錄的互動介面選擇
 
 ```shell
-vim **<Tab>          # 模糊搜尋所有檔案
-cd **<Tab>           # 模糊搜尋所有目錄
-ssh **<Tab>          # 從 ~/.ssh/config 選主機
-kill **<Tab>         # 從執行中的 process 選擇
-export **<Tab>       # 選環境變數
+# 模糊搜尋所有檔案
+vim **<Tab>
+
+# 模糊搜尋所有目錄
+cd **<Tab>
+
+# 從 ~/.ssh/config 選主機
+ssh **<Tab>
+
+# 從執行中的 process 選擇
+kill **<Tab>
+
+# 選環境變數
+export **<Tab>
 ```
 
 ## 資料與格式處理
@@ -153,8 +176,11 @@ YAML Processor 的縮寫，用於解析 `yml` 的資料
 Zstandard 的縮寫，為 Facebook 開發的現代壓縮工具，用來壓縮和解壓縮檔案。
 
 ```shell
-zstd file.text # 壓縮(產生 file.txt.zst)
-zstd -d file.txt.zst # 解壓縮，也可以寫 $ unzstd file.txt.zst
+# 壓縮(產生 file.txt.zst)
+zstd file.text
+
+# 解壓縮，也可以寫 $ unzstd file.txt.zst
+zstd -d file.txt.zst
 ```
 
 #### 壓縮等級
@@ -162,8 +188,11 @@ zstd -d file.txt.zst # 解壓縮，也可以寫 $ unzstd file.txt.zst
 可以使用 `-數字` 來設定壓縮等級(1~19)，預設為 3
 
 ```shell
-zstd -19 file.txt # 等級愈高壓縮愈慢
-zstd --ultra -22 file.txt # 超高壓縮，可設定(20~22)
+# 等級愈高壓縮愈慢
+zstd -19 file.txt
+
+# 超高壓縮，可設定(20~22)
+zstd --ultra -22 file.txt
 ```
 
 ## 開發工作流與版本控制

@@ -45,13 +45,15 @@ list 的縮寫，列出目錄下的檔案
 指令可以組合一起
 
 ```shell
-ls -t -r # 可以寫成 ls -tr
+# 可以寫成 ls -tr
+ls -t -r
 ```
 
 如果指令有排序上的衝突
 
 ```shell
-ls -tS # 會參考最後一個，所以這邊會以檔案大小排序 ls -S 來執行
+# 會參考最後一個，所以這邊會以檔案大小排序 ls -S 來執行
+ls -tS
 ```
 
 :::
@@ -142,7 +144,8 @@ cp -i photo.jpg ~/pictures/
   :::
 
 ```shell
-cp -n photo.jpg ~/pictures/ # 不覆蓋模式，有相同檔名則直接跳過
+# 不覆蓋模式，有相同檔名則直接跳過
+cp -n photo.jpg ~/pictures/
 ```
 
 ### mv
@@ -150,8 +153,11 @@ cp -n photo.jpg ~/pictures/ # 不覆蓋模式，有相同檔名則直接跳過
 移動檔案，與 `cp` 一樣有不覆蓋檔案的保護機制
 
 ```shell
-mv -i source.txt target.txt # 覆蓋前會先詢問
-mv -n photo.jpg pictures/ # 若目標資料夾有相同檔案，則直接跳過
+# 覆蓋前會先詢問
+mv -i source.txt target.txt
+
+# 若目標資料夾有相同檔案，則直接跳過
+mv -n photo.jpg pictures/
 ```
 
 :::tip
@@ -252,8 +258,11 @@ grep -ir "angular" .
 
 ```shell
 echo "export HELLO="World""
-echo $HELLO # World
-unset HELLO # 刪除該環境變數
+# World
+echo $HELLO
+
+# 刪除該環境變數
+unset HELLO
 ```
 
 ### source
@@ -261,7 +270,8 @@ unset HELLO # 刪除該環境變數
 簡寫為 `.`，當腳本有修改，使用 `source` 來套用設定
 
 ```shell
-source ~/.zshrc # 也可以寫 . ~/.zshrc
+# 也可以寫 . ~/.zshrc
+source ~/.zshrc
 ```
 
 ## 系統權限與管理
@@ -300,7 +310,8 @@ Change Mode 的縮寫，更改檔案的讀取、寫入、執行權限
 - 權限： `r`, `w`, `x`
 
 ```shell
-chmod u=rwx,go=r . #將當前目錄設定為全開，群組、其他人一律強制改為唯讀
+#將當前目錄設定為全開，群組、其他人一律強制改為唯讀
+chmod u=rwx,go=r .
 ```
 
 ### top
@@ -376,7 +387,9 @@ npm run dev &
 或者是讓他在背景繼續執行
 
 ```shell
-bg # 會在 jobs 中帶有 + 的工作直接繼續
+# 會在 jobs 中帶有 + 的工作直接繼續
+bg
+
 bg %<JOB_ID>
 ```
 

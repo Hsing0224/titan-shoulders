@@ -227,8 +227,11 @@ git switch -c <分支名稱>
 ```shell
 # 建立 worktree
 git worktree add <新資料夾路徑> <現有分支名稱>
-git worktree add ../hotfix feat/login # 使用 feat/login 來建立一個 hotfix 資料夾
-git worktree add -b feat/new-cart-ui ../new-cart-ui feat/cart-ui # 依照 feat/cart-ui 來建立 new-cart-ui 資料夾，並且建立和切換至新分支 feat/new-cart-ui
+# 使用 feat/login 來建立一個 hotfix 資料夾
+git worktree add ../hotfix feat/login
+
+# 依照 feat/cart-ui 來建立 new-cart-ui 資料夾，並且建立和切換至新分支 feat/new-cart-ui
+git worktree add -b feat/new-cart-ui ../new-cart-ui feat/cart-ui
 
 # 檢視目前所有的 worktree
 git worktree list

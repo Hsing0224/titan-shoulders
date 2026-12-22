@@ -31,15 +31,18 @@ const obj = new Object(data);
 ```javascript
 const text = "純文字";
 text.name = "純值";
-console.log(text); // 純文字
+console.log(text);
+// 純文字
 
 const num = new Object(1);
 num.name = "數字";
-console.log(num); // Number {1, name: '數字'}
+console.log(num);
+// Number {1, name: '數字'}
 
 const str = new Object("1");
 str.name = "字串";
-console.log(str); // String {'1', name: '字串'}
+console.log(str);
+// String {'1', name: '字串'}
 ```
 
 ## 刪除
@@ -50,7 +53,8 @@ console.log(str); // String {'1', name: '字串'}
 const data = {
   name: "名稱",
 };
-delete data.name; // true
+delete data.name;
+// true
 ```
 
 :::tip
@@ -58,10 +62,17 @@ delete data.name; // true
 :::
 
 ```javascript
-var abc = 123; // 當使用 var ，會被註冊到 window 的物件裡
-def = 456; // 未宣告，會被當成是屬性，等同於 window.def = 456;
-delete def; // true，window 物件已刪除
-delete abc; // false，變數不能被刪除
+// 當使用 var ，會被註冊到 window 的物件裡
+var abc = 123;
+
+// 未宣告，會被當成是屬性，等同於 window.def = 456;
+def = 456;
+
+delete def;
+// true，window 物件已刪除
+
+delete abc;
+// false，變數不能被刪除
 ```
 
 ## Reference

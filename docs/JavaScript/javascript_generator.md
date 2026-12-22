@@ -36,10 +36,18 @@ function* generator() {
 }
 
 const iterator = generator();
-iterator.next(); // {value: 1, done: false}
-iterator.next(); // {value: 2, done: false}
-iterator.next(); // {value: 3, done: false}
-iterator.next(); // {value: undefined, done: true}
+iterator.next();
+// {value: 1, done: false}
+
+iterator.next();
+// {value: 2, done: false}
+
+iterator.next();
+// {value: 3, done: false}
+
+iterator.next();
+// {value: undefined, done: true}
+
 // 如果在 generator function 最後寫一個 return，那當最後一個的時後會是 {value: 'end', done: true}
 ```
 
@@ -64,12 +72,23 @@ function* generator() {
   yield 6;
 }
 const iterator = generator();
-iterator.next().value; // 1
-iterator.next().value; // 2
-iterator.next().value; // 3
-iterator.next().value; // 4
-iterator.next().value; // 5
-iterator.next().value; // 6
+iterator.next().value;
+// 1
+
+iterator.next().value;
+// 2
+
+iterator.next().value;
+// 3
+
+iterator.next().value;
+// 4
+
+iterator.next().value;
+// 5
+
+iterator.next().value;
+// 6
 ```
 
 ## .next()
@@ -91,11 +110,20 @@ function* generator() {
   }
 }
 const iterator = generator();
-iterator.next("a"); // {value: 0, done: false}
-iterator.next("b"); // nextValue: b {value: 1, done: false}
-iterator.next(); // nextValue: undefined {value: 2, done: false}
-iterator.next("d"); // nextValue: d {value: 3, done: false}
-iterator.next("e"); // nextValue: e {value: 4, done: false}
+iterator.next("a");
+// {value: 0, done: false}
+
+iterator.next("b");
+// nextValue: b {value: 1, done: false}
+
+iterator.next();
+// nextValue: undefined {value: 2, done: false}
+
+iterator.next("d");
+// nextValue: d {value: 3, done: false}
+
+iterator.next("e");
+// nextValue: e {value: 4, done: false}
 ```
 
 ## .return()
@@ -109,10 +137,17 @@ function* generator() {
   yield 3;
 }
 const iterator = generator();
-iterator.next(); // {value: 1, done: false}
-iterator.next(); // {value: 2, done: false}
-iterator.return("end"); // {value: 'end', done: true}
-iterator.next(); // {value: undefined, done: true}
+iterator.next();
+// {value: 1, done: false}
+
+iterator.next();
+// {value: 2, done: false}
+
+iterator.return("end");
+// {value: 'end', done: true}
+
+iterator.next();
+// {value: undefined, done: true}
 ```
 
 或是在 generator function 裡加入 return，也是一樣效果
@@ -125,10 +160,17 @@ function* generator() {
   yield 3;
 }
 const iterator = generator();
-iterator.next(); // {value: 1, done: false}
-iterator.next(); // {value: 2, done: false}
-iterator.next(); // {value: undefined, done: true}
-iterator.next(); // {value: undefined, done: true}
+iterator.next();
+// {value: 1, done: false}
+
+iterator.next();
+// {value: 2, done: false}
+
+iterator.next();
+// {value: undefined, done: true}
+
+iterator.next();
+// {value: undefined, done: true}
 ```
 
 ## .throw()
@@ -147,10 +189,17 @@ function* generator() {
   }
 }
 const iterator = generator();
-iterator.next(); // {value: 1, done: false}
-iterator.next(); // {value: 2, done: false}
-iterator.throw("error"); // {value: 'Error Message: error', done: true}
-iterator.next(); // {value: undefined, done: true}
+iterator.next();
+// {value: 1, done: false}
+
+iterator.next();
+// {value: 2, done: false}
+
+iterator.throw("error");
+// {value: 'Error Message: error', done: true}
+
+iterator.next();
+// {value: undefined, done: true}
 ```
 
 也可以從函式裡面丟出一個錯誤
@@ -167,10 +216,17 @@ function* generator() {
   }
 }
 const iterator = generator();
-iterator.next(); // {value: 1, done: false}
-iterator.next(); // {value: 2, done: false}
-iterator.next(); // {value: 'Custom error', done: true}
-iterator.next(); // {value: undefined, done: true}
+iterator.next();
+// {value: 1, done: false}
+
+iterator.next();
+// {value: 2, done: false}
+
+iterator.next();
+// {value: 'Custom error', done: true}
+
+iterator.next();
+// {value: undefined, done: true}
 ```
 
 ## for...of

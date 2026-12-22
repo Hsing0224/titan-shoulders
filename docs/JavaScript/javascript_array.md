@@ -32,11 +32,17 @@ description: Array methods
 建立一個陣列，必須注意的是當只有一個是 Number 的值輸入，會產生為陣列的長度
 
 ```javascript
-const arr = new Array(3); // [empty × 3]
-console.log(arr[0]); // undefined
+const arr = new Array(3);
+// [empty × 3]
 
-const arr2 = new Array("3"); // ['3']
-console.log(arr2[0]); // '3'
+console.log(arr[0]);
+// undefined
+
+const arr2 = new Array("3");
+// ['3']
+
+console.log(arr2[0]);
+// '3'
 ```
 
 需產生陣列可以參考使用 `[3]` 或 `Array.of(3)` 來建立
@@ -47,8 +53,11 @@ console.log(arr2[0]); // '3'
 
 ```javascript
 const arr = [0, 1, 2, 3];
-arr[arr.length - 1]; // 3
-arr.at(-1); // 3
+arr[arr.length - 1];
+// 3
+
+arr.at(-1);
+// 3
 ```
 
 ## .concat()
@@ -59,7 +68,9 @@ arr.at(-1); // 3
 const a = [1, 2, 3];
 const b = [4, 5, 6];
 const c = [7, 8, 9];
-const result = a.concat(b, c); // [1, 2, 3, 4, 5, 6, 7, 8, 9]
+const result = a.concat(b, c);
+// [1, 2, 3, 4, 5, 6, 7, 8, 9]
+
 // 也可以使用展開運算子
 // const result = [...a, ...b, ...c];
 ```
@@ -70,7 +81,9 @@ const result = a.concat(b, c); // [1, 2, 3, 4, 5, 6, 7, 8, 9]
 
 ```javascript
 const arr = [0, 1, 2, 3];
-arr.every((value) => value < 10); // true
+arr.every((value) => value < 10);
+// true
+
 /*
 arr.every(function(value){
   return value < 10;
@@ -89,8 +102,11 @@ arr.every(function(value){
   - [start] 可接受負值，負值為從陣列往後數
   - [end] 可以接受負值，指定的位置需在 start 往後的索引才有作用
 */
-const arr = Array(3).fill(true); // [true, true, true]
-arr.fill(false, -2, -1); // [true, false, true]
+const arr = Array(3).fill(true);
+// [true, true, true]
+
+arr.fill(false, -2, -1);
+// [true, false, true]
 ```
 
 ## .filter()
@@ -107,7 +123,8 @@ arr.fill(false, -2, -1); // [true, false, true]
   - [thisArg]
 */
 const arr = [10, 90, 20, 80, 30, 70, 40, 60, 50];
-const result = arr.filter((value) => value > 55); //[90, 80, 70, 60]
+const result = arr.filter((value) => value > 55);
+//[90, 80, 70, 60]
 ```
 
 ## .find()
@@ -124,7 +141,8 @@ const result = arr.filter((value) => value > 55); //[90, 80, 70, 60]
   - [thisArg]
 */
 const arr = [0, 1, 2, 3, 4];
-const result = arr.find((value) => value > 2); // 3
+const result = arr.find((value) => value > 2);
+// 3
 ```
 
 ## .findIndex()
@@ -141,7 +159,8 @@ const result = arr.find((value) => value > 2); // 3
   - [thisArg]
 */
 const arr = [10, 20, 30, 40, 50];
-const result = arr.findIndex((value) => value > 35); // 3
+const result = arr.findIndex((value) => value > 35);
+// 3
 ```
 
 ## .findLast()
@@ -158,7 +177,8 @@ const result = arr.findIndex((value) => value > 35); // 3
   - [thisArg]
 */
 const arr = [0, 1, 2, 3, 4];
-const result = arr.findLast((value) => value > 2); // 4
+const result = arr.findLast((value) => value > 2);
+// 4
 ```
 
 :::note
@@ -182,7 +202,8 @@ const result = arr.findLast((value) => value > 2); // 4
   - [thisArg]
 */
 const arr = [10, 20, 30, 40, 50];
-const result = arr.findLastIndex((value) => value > 35); // 4
+const result = arr.findLastIndex((value) => value > 35);
+// 4
 ```
 
 ## .flat()
@@ -195,7 +216,9 @@ const result = arr.findLastIndex((value) => value > 35); // 4
   - [depth] 指定要扁平化的深度，預設為1
 */
 const arr = [0, 1, 2, [3, [4]]];
-const result = arr.flat(2); // [0, 1, 2, 3, 4]
+const result = arr.flat(2);
+// [0, 1, 2, 3, 4]
+
 /*
   輸出同樣的結果：
   const result = arr.flat().flat();
@@ -240,11 +263,17 @@ arrayLike，類似 array，但無 array 的方法
     - index 當前值的索引
   - [thisArg]
 */
-const links = document.querySelectorAll("a"); // NodeList[...]
-const linkArr = Array.from(links); // [...]
+const links = document.querySelectorAll("a");
+// NodeList[...]
 
-Array.from([1, 2, 3], (x) => x + x); // [2, 4, 6]
-Array.from(Array(4), (num, i) => i); // [0, 1, 2, 3]
+const linkArr = Array.from(links);
+// [...]
+
+Array.from([1, 2, 3], (x) => x + x);
+// [2, 4, 6]
+
+Array.from(Array(4), (num, i) => i);
+// [0, 1, 2, 3]
 ```
 
 ## .includes()
@@ -258,9 +287,14 @@ Array.from(Array(4), (num, i) => i); // [0, 1, 2, 3]
   - [fromIndex] 可填入負值，從指定的位置往後找
 */
 const arr = ["abc", 123, "def"];
-arr.includes(12); // false
-arr.includes("123"); // false
-arr.includes(123); // true
+arr.includes(12);
+// false
+
+arr.includes("123");
+// false
+
+arr.includes(123);
+// true
 ```
 
 ## .indexOf()
@@ -274,7 +308,8 @@ arr.includes(123); // true
   - [fromIndex] 可填入負值，從指定的位置往後找
 */
 const arr = [0, 1, 2, 3, 4, "5", 6];
-arr.indexOf(5); // -1
+arr.indexOf(5);
+// -1
 ```
 
 ## .isArray()
@@ -286,8 +321,11 @@ arr.indexOf(5); // -1
   isArray的參數
   - value 要判斷的值
 */
-Array.isArray([]); // true
-Array.isArray(Array.prototype); // true
+Array.isArray([]);
+// true
+
+Array.isArray(Array.prototype);
+// true
 ```
 
 ## .join()
@@ -300,11 +338,13 @@ Array.isArray(Array.prototype); // true
   - [separator] 替換分隔的字符
 */
 const arr = [0, 1, 2, 3];
-arr.join("-"); // '0-1-2-3'
+arr.join("-");
+// '0-1-2-3'
 
 // join會將有二維以上的陣列扁平化的特性
 const deepArr = [0, 1, [2, 3, [4, 5, [6, 7]]]];
-deepArr.join(); // '0,1,2,3,4,5,6,7'
+deepArr.join();
+// '0,1,2,3,4,5,6,7'
 ```
 
 ~~奇淫技巧~~<br />
@@ -312,7 +352,8 @@ deepArr.join(); // '0,1,2,3,4,5,6,7'
 
 ```javascript
 const deepArr = [0, 1, [2, 3, [4, 5, [6, 7]]]];
-deepArr.join().split(","); // ['0', '1', '2', '3', '4', '5', '6', '7']
+deepArr.join().split(",");
+// ['0', '1', '2', '3', '4', '5', '6', '7']
 ```
 
 :::note
@@ -330,7 +371,8 @@ deepArr.join().split(","); // ['0', '1', '2', '3', '4', '5', '6', '7']
   - [fromIndex] 可填入負值，從指定的位置往後找
 */
 const arr = [0, 1, 2, 2, 1, 0];
-arr.lastIndexOf(1); // 4
+arr.lastIndexOf(1);
+// 4
 ```
 
 ## .map()
@@ -347,7 +389,8 @@ arr.lastIndexOf(1); // 4
   - [thisArg]
 */
 const arr = [1, 2, 3, 4];
-arr.map((value) => value * 2); // [2, 4, 6, 8]
+arr.map((value) => value * 2);
+// [2, 4, 6, 8]
 ```
 
 ## Array.of()
@@ -359,7 +402,8 @@ arr.map((value) => value * 2); // [2, 4, 6, 8]
   of 的參數
   - element1, ..., elementN
 */
-const arr = Array.of(5); // [5]
+const arr = Array.of(5);
+// [5]
 ```
 
 ## .pop()
@@ -368,8 +412,11 @@ const arr = Array.of(5); // [5]
 
 ```javascript
 const arr = ["a", "b", "c"];
-arr.pop(); // 'c'
-console.log(arr); // ['a', 'b']
+arr.pop();
+// 'c'
+
+console.log(arr);
+// ['a', 'b']
 ```
 
 ## .push()
@@ -382,8 +429,11 @@ console.log(arr); // ['a', 'b']
   - [element1, ..., elementN]
 */
 const arr = ["a", "b", "c"];
-arr.push("d", "e", "f"); // 6
-console.log(arr); // ['a', 'b', 'c', 'd', 'e', 'f']
+arr.push("d", "e", "f");
+// 6
+
+console.log(arr);
+// ['a', 'b', 'c', 'd', 'e', 'f']
 ```
 
 ## .reduce()
@@ -392,7 +442,9 @@ console.log(arr); // ['a', 'b', 'c', 'd', 'e', 'f']
 
 ```javascript
 const arr = [1, 2, 3, 4, 5];
-const sum = arr.reduce((acc, current) => acc + current, 0); // 15
+const sum = arr.reduce((acc, current) => acc + current, 0);
+// 15
+
 /*
   reduce的參數
   - callbackFn
@@ -409,7 +461,8 @@ const sum = arr.reduce((acc, current) => acc + current, 0); // 15
 
 ```javascript
 const arr = [0, 1, 2];
-arr.reverse(); // [2, 1, 0]
+arr.reverse();
+// [2, 1, 0]
 ```
 
 ## .shift()
@@ -418,8 +471,11 @@ arr.reverse(); // [2, 1, 0]
 
 ```javascript
 const arr = ["a", "b", "c"];
-arr.shift(); // 'a'
-console.log(arr); // ["b", "c"]
+arr.shift();
+// 'a'
+
+console.log(arr);
+// ["b", "c"]
 ```
 
 ## .slice()
@@ -428,7 +484,9 @@ console.log(arr); // ["b", "c"]
 
 ```javascript
 const arr = [0, 1, 2, 3];
-arr.slice(2, 3); // [2];
+arr.slice(2, 3);
+// [2];
+
 /*
   slice的參數
   - [start] 索引值，可為負數(往後數)
@@ -442,8 +500,11 @@ arr.slice(2, 3); // [2];
 
 ```javascript
 const arr = [0, 1, 2, 3];
-arr.some((element) => element % 2 === 0); // true
-arr.some((element) => element > 5); // false
+arr.some((element) => element % 2 === 0);
+// true
+
+arr.some((element) => element > 5);
+// false
 ```
 
 ## .sort()
@@ -465,12 +526,14 @@ arr.some((element) => element > 5); // false
   - [compareFn] 傳入比較的函式，回傳值必須是 -1, 0 , 1
 */
 const arr = [40, 1, 5, 200];
-arr.sort(); // [1, 200, 40, 5]
+arr.sort();
+// [1, 200, 40, 5]
 
 function compareNumbers(a, b) {
   return a - b;
 }
-arr.sort(compareNumbers); // [1, 5, 40, 200]
+arr.sort(compareNumbers);
+// [1, 5, 40, 200]
 ```
 
 ## .splice()
@@ -487,9 +550,14 @@ arr.sort(compareNumbers); // [1, 5, 40, 200]
 */
 
 const arr = ["a", "b", "c", "d"];
-arr.splice(0, 0, "e"); // ['e', 'a', 'b', 'c', 'd']
-arr.splice(-1, 1, "f"); // ['e', 'a', 'b', 'c', 'f']
-arr.splice(2, 0, "g"); // ['e', 'a', 'g', 'b', 'c', 'f']
+arr.splice(0, 0, "e");
+// ['e', 'a', 'b', 'c', 'd']
+
+arr.splice(-1, 1, "f");
+// ['e', 'a', 'b', 'c', 'f']
+
+arr.splice(2, 0, "g");
+// ['e', 'a', 'g', 'b', 'c', 'f']
 ```
 
 ## .unshift()
@@ -502,8 +570,11 @@ arr.splice(2, 0, "g"); // ['e', 'a', 'g', 'b', 'c', 'f']
   - [element1, ..., elementN]
 */
 const arr = [1, 2, 3];
-arr.unshift(4, 5); // 5
-console.log(arr); // [4, 5, 1, 2, 3]
+arr.unshift(4, 5);
+// 5
+
+console.log(arr);
+// [4, 5, 1, 2, 3]
 ```
 
 ## .with()
@@ -518,7 +589,8 @@ console.log(arr); // [4, 5, 1, 2, 3]
 */
 
 const arr = [0, 1, 2, 3];
-arr.with(-1, 4); // [0, 1, 2, 4]
+arr.with(-1, 4);
+// [0, 1, 2, 4]
 ```
 
 ## Reference

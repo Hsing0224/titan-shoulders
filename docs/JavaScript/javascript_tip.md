@@ -61,7 +61,9 @@ function sayHi() {
   name = "Hsing Chen";
 }
 sayHi();
-console.log(name); // 'Hsing'
+console.log(name);
+// 'Hsing'
+
 // 如果 sayHi() 沒有 var ，則會是 'Hsing Chen'
 ```
 
@@ -102,13 +104,17 @@ const a = 1 + 2 * 3;
 3. 由右至左賦予a
 */
 
-console.log(1 > 2 > 3); // false
+console.log(1 > 2 > 3);
+// false
+
 /*
 1. 1 > 2 = false
 2. false > 3 = false
 */
 
-console.log(3 < 2 < 1); // true
+console.log(3 < 2 < 1);
+// true
+
 /*
 1. 3 < 2 = false
 2. false(轉型為0) < 1 = true
@@ -124,8 +130,11 @@ console.log(3 < 2 < 1); // true
 
 ```javascript
 // 一些特殊的情況
-console.log(NaN === NaN); // false
-console.log(-0 === +0); // true
+console.log(NaN === NaN);
+// false
+
+console.log(-0 === +0);
+// true
 ```
 
 ### 寬鬆相等、不相等
@@ -134,24 +143,37 @@ console.log(-0 === +0); // true
 **布林與字串會被轉換成數字型別**，但 `Null` 和 `undefined` 不會被轉為數字型別。
 
 ```javascript
-console.log(true == "true"); // false, Number('true') 會回傳 NaN
-console.log(Number(null)); // 0
-console.log(null == 0); // false, null 在寬鬆相等不會被轉為數字型別
-console.log(null == undefined); // true, null 跟 undefined 在寬鬆相等是一致的
+console.log(true == "true");
+// false, Number('true') 會回傳 NaN
+
+console.log(Number(null));
+// 0
+
+console.log(null == 0);
+// false, null 在寬鬆相等不會被轉為數字型別
+
+console.log(null == undefined);
+// true, null 跟 undefined 在寬鬆相等是一致的
 ```
 
 物件與非物件，會用包裹物件做轉換。
 
 ```javascript
-console.log(Number([10])); // 10
-console.log(String(["A"])); // A
+console.log(Number([10]));
+// 10
+
+console.log(String(["A"]));
+// A
 ```
 
 物件與物件比對，是比對參考位置。
 
 ```javascript
-console.log({} == {}); // false
-console.log([] == []); // false
+console.log({} == {});
+// false
+
+console.log([] == []);
+// false
 ```
 
 ## Truthy 和 Falsy
@@ -163,7 +185,8 @@ console.log([] == []); // false
 原本預期 null 在型別上會是 null，但做型別檢查時卻是回傳 object。
 
 ```javascript
-console.log(typeof null); // object
+console.log(typeof null);
+// object
 ```
 
 :::note
@@ -171,7 +194,8 @@ console.log(typeof null); // object
 
 ```javascript
 const x = null;
-console.log(x === null); // true
+console.log(x === null);
+// true
 ```
 
 :::

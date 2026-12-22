@@ -26,7 +26,8 @@ if (data && data.favorite && data.favorite.movie) {
 }
 
 // 使用可選串連運算子
-const movie = data?.favorite?.movie; // undefined
+const movie = data?.favorite?.movie;
+// undefined
 ```
 
 ## 空值合併(??)
@@ -34,10 +35,17 @@ const movie = data?.favorite?.movie; // undefined
 當左邊的值為 `null` 或 `undefined`，回傳右邊的值，不然就回傳左邊值
 
 ```javascript
-undefined ?? 123; // 123
-null ?? "abc"; // 'abc'
-NaN ?? 123; // NaN
-0 ?? "abc"; // 0
+undefined ?? 123;
+// 123
+
+null ?? "abc";
+// 'abc'
+
+NaN ?? 123;
+// NaN
+
+0 ?? "abc";
+// 0
 ```
 
 ## 位元運算子 - 位元 AND(&)

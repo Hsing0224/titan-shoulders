@@ -108,12 +108,23 @@ skills add nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max -g
 
 ```shell
 /ui-ux-pro-max 設計一個 Admin Panel，需要有側邊欄、數據表格和圖表
-建立 Design Token # design system
-風格與主色調推薦 # ui-style
-建立 Modal/Button/Form 元件 # component-build
-WCAG 2.2 AA 無障礙檢核 # a11y-audit
-頁面 UX 反模式檢查 # ux-review
-圖表類型選型 # chart-guide
+# design system
+建立 Design Token
+
+# ui-style
+風格與主色調推薦
+
+# component-build
+建立 Modal/Button/Form 元件
+
+# a11y-audit
+WCAG 2.2 AA 無障礙檢核
+
+# ux-review
+頁面 UX 反模式檢查
+
+# chart-guide
+圖表類型選型
 ```
 
 #### reference
@@ -133,8 +144,11 @@ skills add https://github.com/angular/skills -g
 #### 觸發指令
 
 ```shell
-/angular-developer # 建立 angular 相關 core、component
-/angular-new-app # 初始化設定
+# 建立 angular 相關 core、component
+/angular-developer
+
+# 初始化設定
+/angular-new-app
 ```
 
 #### reference
@@ -247,12 +261,23 @@ skills add juliusbrussee/caveman -g
 核心極簡對話
 caveman mode
 /caveman
-/caveman full # 預設
-/caveman lite # 輕量精簡
-/caveman ultra # 極致精簡
-/caveman wenyan # 文言文
-/caveman wenyan-lite # 極致精簡文言文
-/caveman wenyan-ultra # 極致精簡文言文
+# 預設
+/caveman full
+
+# 輕量精簡
+/caveman lite
+
+# 極致精簡
+/caveman ultra
+
+# 文言文
+/caveman wenyan
+
+# 極致精簡文言文
+/caveman wenyan-lite
+
+# 極致精簡文言文
+/caveman wenyan-ultra
 
 子任務分工指引
 /cavecrew

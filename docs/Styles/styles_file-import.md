@@ -69,8 +69,11 @@ SCSS 檔案引入有三種相關的方式，分別是 `@import`、`@forward`、`
 .test {
   color: block;
 }
-@import "insert"; // 隨意插入
-@import "insert"; // 編譯後會有許多 insert 裡的實體樣式
+// 隨意插入
+@import "insert";
+
+// 編譯後會有許多 insert 裡的實體樣式
+@import "insert";
 ```
 
 ## @forward
@@ -101,11 +104,19 @@ SCSS 檔案引入有三種相關的方式，分別是 `@import`、`@forward`、`
   :::
 
 ```scss
-@forward "variable" as var-*; // 使用 * 將檔案內各項名稱
-@forward "mixin" as mixin*; // 也可以不打 dash，只是會很醜
-@forward "extend" as extend-*; // extend 使用別名是無效的
+// 使用 * 將檔案內各項名稱
+@forward "variable" as var-*;
+
+// 也可以不打 dash，只是會很醜
+@forward "mixin" as mixin*;
+
+// extend 使用別名是無效的
+@forward "extend" as extend-*;
+
+// 不允許的寫法，有寫跟沒寫一樣
 // This will error
-@forward "function" as *; // 這樣是不允許的寫法，有寫跟沒寫一樣
+@forward "function" as *;
+
 @forward "function";
 ```
 
@@ -113,16 +124,21 @@ SCSS 檔案引入有三種相關的方式，分別是 `@import`、`@forward`、`
 @use "main";
 @forward "insert";
 @forward "insert";
-@forward "insert"; // insert 在編譯時，實體的樣式只會編譯出一次
+// insert 在編譯時，實體的樣式只會編譯出一次
+@forward "insert";
 
 .color-primary {
+  // 前綴會針對名稱，變數符號 ($) 須在最前面
   // This will error
-  color: main.var-$primary-color; // 前綴會針對名稱，變數符號 ($) 須在最前面
+  color: main.var-$primary-color;
+
   color: main.$var-primary-color;
   @include main.mixinsquare(50px);
+  // 可使用 !optional 來避免編譯錯誤而中斷編譯
   // This will error
-  @extend %extend-button-default
-      !optional; // 可使用 !optional 來避免編譯錯誤而中斷編譯
+  @extend %extend-button-default !optional;
+
+  // 前綴不能加在 % 前面
   // This will error
   @extend extend-%button-default;
 }
@@ -133,7 +149,8 @@ SCSS 檔案引入有三種相關的方式，分別是 `@import`、`@forward`、`
 可以限制只想要被取用的
 
 ```scss title="_utils.scss"
-@forward "variable" as var-* show $var-primary-color, $var-third-color; // 當有別名的時候， show 及 hide 就需遵守命名規範
+// 當有別名的時候， show 及 hide 就需遵守命名規範
+@forward "variable" as var-* show $var-primary-color, $var-third-color;
 ```
 
 ### hide
@@ -141,7 +158,8 @@ SCSS 檔案引入有三種相關的方式，分別是 `@import`、`@forward`、`
 讓引入的檔案除了指定隱藏的值之外，其餘皆可使用。
 
 ```scss title="_utils.scss"
-@forward "mixin" as mixin-* hide mixin-is-hide; // 當有別名的時候， show 及 hide 就需遵守命名規範
+// 當有別名的時候， show 及 hide 就需遵守命名規範
+@forward "mixin" as mixin-* hide mixin-is-hide;
 ```
 
 :::danger
@@ -151,8 +169,8 @@ SCSS 檔案引入有三種相關的方式，分別是 `@import`、`@forward`、`
 ### with
 
 ```scss title="_utils.scss"
-@forward "variable" as var-* show $var-primary-color, $var-third-color with($secondary-color:
-        blue !default);
+@forward "variable" as var-* show $var-primary-color,
+  $var-third-color with($secondary-color: blue !default);
 ```
 
 當引入的檔案有設定 `!default` 時，即可使用 with 去設定變數，有幾項需注意的地方
@@ -173,13 +191,17 @@ SCSS 檔案引入有三種相關的方式，分別是 `@import`、`@forward`、`
 
 ```scss
 @use "main";
-@use "insert" as a; // 同個檔案會有 error 導致編譯中斷，需要將來源需要取不同的 namespace 避免衝突，
+// 同個檔案會有 error 導致編譯中斷，需要將來源需要取不同的 namespace 避免衝突，
+@use "insert" as a;
+
 @use "insert" as b;
-@use "insert" as c; // insert 在編譯時，實體的樣式只會編譯出一次
+// insert 在編譯時，實體的樣式只會編譯出一次
+@use "insert" as c;
 
 .color-primary {
+  // 🤐 無法獲取 main.$primary-color 的值
   // This will error
-  color: main.$primary-color; // 🤐 無法獲取 main.$primary-color 的值
+  color: main.$primary-color;
 }
 ```
 
@@ -189,7 +211,8 @@ SCSS 檔案引入有三種相關的方式，分別是 `@import`、`@forward`、`
 
 ```scss title="insert.scss"
 @use "variable";
-variable.$primary-color: black; // ❗️ 這行會導致所有引入 variable 的 $primary-color 被覆寫
+// ❗️ 這行會導致所有引入 variable 的 $primary-color 被覆寫
+variable.$primary-color: black;
 ```
 
 :::
@@ -263,7 +286,8 @@ $-secondary-color: blue;
 ```scss
 @use "main" with($secondary-color: yellowgreen !default);
 .color-primary {
-  color: main.$primary-color; // yellowgreen
+  // yellowgreen
+  color: main.$primary-color;
 }
 ```
 

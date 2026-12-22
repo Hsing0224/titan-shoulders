@@ -20,17 +20,25 @@ description: Curry function
 
 ```javascript
 const add = (x, y) => x + y;
-console.log(add(1, 2)); // 3
+console.log(add(1, 2));
+// 3
 ```
 
 **Curry function**
 
 ```javascript
 const add = (x) => (y) => x + y;
-const addOne = add(1); // 會將增加的數增加 1
-const addTwo = add(2); // 會將增加的數增加 2
-console.log(addOne(2)); // 3
-console.log(addTwo(3)); // 5
+// 會將增加的數增加 1
+const addOne = add(1);
+
+// 會將增加的數增加 2
+const addTwo = add(2);
+
+console.log(addOne(2));
+// 3
+
+console.log(addTwo(3));
+// 5
 ```
 
 ## Reference

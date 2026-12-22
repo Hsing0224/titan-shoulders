@@ -27,10 +27,17 @@ keywords: #關鍵詞
 
 ```json title="_category_.json"
 {
-  "label": "名稱", // 類別名稱
-  "position": 0, // 該類別的定位
-  "link": null, // null不會產生索引頁
-  "collapsible": false // 直接顯示子層
+  // 類別名稱
+  "label": "名稱",
+
+  // 該類別的定位
+  "position": 0,
+
+  // null不會產生索引頁
+  "link": null,
+
+  // 直接顯示子層
+  "collapsible": false
 }
 ```
 

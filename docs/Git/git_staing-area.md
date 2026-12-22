@@ -16,7 +16,8 @@ sidebar_label: 暫存區
 git add <檔案名稱>
 
 # 將全部檔案加入暫存區
-git add . # 或是 git add -A
+# 或是 git add -A
+git add .
 ```
 
 ## 索引移除與搬移

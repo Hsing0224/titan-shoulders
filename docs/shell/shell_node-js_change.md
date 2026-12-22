@@ -52,7 +52,8 @@ nvm use <version>
 - 利用 CLI 的自動填入(按 Tab)
 
 ```shell
-nvm use v20 # 這邊按 tab
+# 這邊按 tab
+nvm use v20
 ```
 
 :::caution
@@ -78,7 +79,8 @@ nvm use
 - 將版本改為預設
 
 ```shell
-nvm alias default <version> # 當下次開啟 CLI 介面時，預設就會是該版本
+# 當下次開啟 CLI 介面時，預設就會是該版本
+nvm alias default <version>
 ```
 
 ### 切換成功

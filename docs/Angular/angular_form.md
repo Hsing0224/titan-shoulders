@@ -158,8 +158,11 @@ Angular 提供了幾個方法來表示目前表單的狀態
 ```javascript title=".errors"
 {
   "minlength": {
-    "requiredLength": 8, // 所需的長度
-    "actualLength": 3 // 當前輸入的長度
+    // 所需的長度
+    "requiredLength": 8,
+
+    // 當前輸入的長度
+    "actualLength": 3
   }
 }
 ```
@@ -172,8 +175,11 @@ Angular 提供了幾個方法來表示目前表單的狀態
 ```javascript title=".errors"
 {
   "min": {
-    "min": 8, // 所需的數值範圍
-    "actual": 1 // 當前輸入的值
+    // 所需的數值範圍
+    "min": 8,
+
+    // 當前輸入的值
+    "actual": 1
   }
 }
 ```
@@ -216,8 +222,11 @@ Angular 提供了幾個方法來表示目前表單的狀態
 ```javascript title=".errors"
 {
   "pattern": {
-    "requiredPattern": "^[a-zA-Z]*$", // pattern
-    "actualValue": "123" // 輸入的值
+    // pattern
+    "requiredPattern": "^[a-zA-Z]*$",
+
+    // 輸入的值
+    "actualValue": "123"
   }
 }
 ```

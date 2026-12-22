@@ -18,12 +18,14 @@ description: 淺拷貝與深拷貝
 const arr = [0, 1, 2];
 const newArr = arr;
 newArr[0] = 3;
-console.log(arr); // [3, 1, 2];
+console.log(arr);
+// [3, 1, 2];
 
 const obj = { name: "Stan", age: 10 };
 const newObj = obj;
 newObj.name = "Eric";
-console.log(obj); // { name: 'Eric', age: 10 }
+console.log(obj);
+// { name: 'Eric', age: 10 }
 ```
 
 當要複製一個陣列或物件，受到 call by Reference 特性影響，我們可以用幾個方式來達成淺拷貝<br />
@@ -44,13 +46,16 @@ const operatorArr = [...arr];
 
 // 結果
 sliceArr[0] = 3;
-console.log(arr); // [0, 1, 2];
+console.log(arr);
+// [0, 1, 2];
 
 fromArr[0] = 3;
-console.log(arr); // [0, 1, 2];
+console.log(arr);
+// [0, 1, 2];
 
 operatorArr[0] = 3;
-console.log(arr); // [0, 1, 2];
+console.log(arr);
+// [0, 1, 2];
 ```
 
 ### 物件淺拷貝的方法
@@ -65,10 +70,12 @@ const assignObj = Object.assign({}, obj);
 const operatorObj = { ...obj };
 
 assignObj.name = "Eric";
-console.log(obj); // { name: 'Stan', age: 10 }
+console.log(obj);
+// { name: 'Stan', age: 10 }
 
 operatorObj.name = "Kyle";
-console.log(obj); // { name: 'Stan', age: 10 }
+console.log(obj);
+// { name: 'Stan', age: 10 }
 ```
 
 :::tip
@@ -79,9 +86,12 @@ console.log(obj); // { name: 'Stan', age: 10 }
 const arr = [0, 1, [2, 3]];
 const newArr = [...arr];
 newArr[0] = 4;
-console.log(arr); // [0, 1, [2, 3]]; 一維沒有問題
+console.log(arr);
+// [0, 1, [2, 3]]; 一維沒有問題
+
 newArr[2][0] = 5;
-console.log(arr); // [0, 1, [5, 3]];
+console.log(arr);
+// [0, 1, [5, 3]];
 
 const obj = {
   name: "Stan",
@@ -90,9 +100,12 @@ const obj = {
 };
 const newObj = { ...obj };
 newObj.name = "Eric";
-console.log(obj); // { name: 'Stan', age: 10, info: { gender: 'Male', hobby: 'Playing basketball'} }; 一層沒有問題
+console.log(obj);
+// { name: 'Stan', age: 10, info: { gender: 'Male', hobby: 'Playing basketball'} }; 一層沒有問題
+
 newObj.info.hobby = "Playing video games";
-console.log(obj); // { name: 'Stan', age: 10, info: { gender: 'Male', hobby: 'Playing video games'} };
+console.log(obj);
+// { name: 'Stan', age: 10, info: { gender: 'Male', hobby: 'Playing video games'} };
 ```
 
 ## 深拷貝(Deep Copy)
@@ -111,7 +124,8 @@ console.log(obj); // { name: 'Stan', age: 10, info: { gender: 'Male', hobby: 'Pl
 const arr = [0, 1, [2, 3]];
 const newArr = JSON.parse(JSON.stringify(arr));
 newArr[2][0] = 4;
-console.log(arr); // [0, 1, [2, 3]];
+console.log(arr);
+// [0, 1, [2, 3]];
 
 const obj = {
   name: "Stan",
@@ -120,7 +134,8 @@ const obj = {
 };
 const newObj = JSON.parse(JSON.stringify(obj));
 newObj.info.hobby = "Playing video games";
-console.log(obj); // { name: 'Stan', age: 10, info: { gender: 'Male', hobby: 'Playing basketball'} }
+console.log(obj);
+// { name: 'Stan', age: 10, info: { gender: 'Male', hobby: 'Playing basketball'} }
 ```
 
 利用 `JSON.parse()` 和 `JSON.stringify()`，雖然可以解決兩層以上 call by Reference 的問題，但還是有些狀況會造成 value 損壞
@@ -166,7 +181,7 @@ function deepCopy(obj) {
   }
 
   return Object.fromEntries(
-    Object.entries(obj).map(([key, value]) => [key, deepCopy(value)])
+    Object.entries(obj).map(([key, value]) => [key, deepCopy(value)]),
   );
 }
 ```
