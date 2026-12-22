@@ -60,14 +60,12 @@ git restore --staged <檔案名稱>
 用來刪除目錄中未被 Git 追蹤的檔案與資料夾。<br />
 會有兩種維度的參數：
 
-#### 參數
-
 - `-n`: 只預覽，不刪除
 - `-f`: 強制執行刪除
 - `-i`: 進入互動選單來手動挑選刪除項目
 - `-d`: 連同未追蹤的資料夾一起清(預設不清資料夾)
-- `-x`: 連 .gitignore 忽略的檔案一起清
-- `-X`: 只清 .gitignore 忽略的檔案(保留新建還沒 `git add` 的檔案)
+- `-x`: 連 .gitignore 忽略的檔案一起清除
+- `-X`: 只刪除由 .gitignore 原先要忽略的檔案做清除
 - `-e`: 忽略規則
 
 :::note
@@ -75,7 +73,7 @@ git restore --staged <檔案名稱>
 此時就可以用 `-e` 來忽略掉這些檔案
 
 ```shell
-# -x 是連 .gitignore 檔案一起清，所以是要忽略
+# -x 是不管 .gitignore 要忽略檔案一起清，所以
 git clean -fdx -e '.env*' -e '*.log'
 
 # -X 是只清 .gitignore 忽略的檔案，這時是要排除掉
