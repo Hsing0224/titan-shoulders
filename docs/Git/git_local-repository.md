@@ -381,7 +381,7 @@ git cherry-pick B^..D
 - `-e`: 建立 Commit 前開啟文字編輯器改 Commit 訊息
 - `-ff`: Fast-forward，當所在的分支最新節點 HEAD，為要取 Commit 的父節點(目標分支由這個節點開分支出去)，可以使用此參數，不會額外產生新的 Commit ID
 
-:::note title="發生衝突並解完時"
+:::note 發生衝突並解完時
 
 ```shell
 git add src/app.ts
