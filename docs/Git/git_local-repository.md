@@ -168,6 +168,16 @@ git show HEAD~1
 
 ### git blame
 
+用於逐行檢視檔案內容，標示每一行最後是誰、哪一個 commit、於何時修改的。
+
+```shell
+git blame <file>
+```
+
+:::note
+用 GitLens 這類套件比較實用。
+:::
+
 ### git bisect
 
 利用二元搜尋法來進行排查某個現象是在哪個 Commit ID 產生。
