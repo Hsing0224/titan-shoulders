@@ -31,6 +31,9 @@ git config --global init.defaultBranch main
 # push 時自動建立遠端分支
 git config --global push.autoSetupRemote true
 
+# push 時順便推 tag
+git config --global push.followTags true
+
 # 指定編輯器為 vscode
 git config --global core.editor "code --wait"
 
@@ -90,6 +93,47 @@ git commit --amend
 :::
 
 ### git tag
+
+在某個 Commit 上貼上一個標籤。通常用於版號的標記。
+
+- 輕量標籤：直接指到 Commit ID。個人本機臨時書籤、重構前的錨點
+- 附註標籤：先建立獨立的 Tag 物件，再指到 Commit ID。正式發版、觸發 CI/CD 部署
+
+```shell
+# 列出所有標籤
+git tag -l
+
+# 列出 v1 開頭的標籤
+git tag -l "v1.*"
+
+# 刪除本機標籤
+git tag -d v0.7.0
+
+# 當前 HEAD 建立附註標籤
+git tag -a v0.9.0
+
+# 針對某個 Commit ID 補打附註標籤
+git tag -a v0.8.0 a1b2c3
+
+# 標準寫法
+git tag -a v1.0.0 -m "Release v1.0.0: 正式版上線"
+
+# 如果有 -a 與 -m，可以省略 -a
+git tag v1.0.1 -m "Hotfix v1.0.1: 修正登入驗證錯誤"
+```
+
+:::note
+設定 `git push` 自動推送附註標籤
+
+```shell
+git config --global push.followTags true
+```
+
+:::
+
+:::danger
+**不要用 -f 竄改已公開的標籤**：如果真的要調整可以遞增小版號。避免團隊成員本地程式碼內容混亂。
+:::
 
 ## 歷史查詢與除錯
 
