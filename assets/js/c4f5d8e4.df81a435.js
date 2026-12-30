@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunktitan_shoulders=globalThis.webpackChunktitan_shoulders||[]).push([[2634],{192(s,t,r){r.r(t),r.d(t,{default:()=>o});var u=r(6347),a=r(6025),n=r(4848);function o(){return(0,n.jsx)(u.rd,{to:(0,a.Ay)("/docs/intro")})}}}]);
