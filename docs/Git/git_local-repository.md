@@ -505,6 +505,44 @@ git commit
 
 ### git reflog
 
+Reference logs，記錄本機的 HEAD 與各分支所有移動軌跡。<br />
+只要是 `commit`、`switch`、`reset`、`rebase`、`merge`、`pull`、`cherry-pick` 這些操作，都會被記錄至 `.git/logs/`。<br />
+扮演救回誤刪、弄壞程式碼的最後手段。
+
+```shell
+git reflog
+# 等同 git reflog show HEAD
+
+# 限制只列出最近幾筆紀錄
+git reflog -n 10
+
+
+```
+
+#### 情境
+
+```shell title="還原錯誤"
+# 找回出事前的 Commit ID
+git reflog
+
+# 將分支重置回該時間點
+git reset --hard <hash>
+```
+
+```shell title="救回誤刪的分支"
+# 找出該分支被刪除前最後的 Commit ID
+git reflog
+
+# 該 Commit 為起點，重新建立分支並切換過去
+git switch -c <原分支名稱> <hash>
+```
+
+#### git reflog 的限制
+
+- 純本機紀錄
+- 只就得回 Commit 過的紀錄
+- 預設保存期限為 90 天
+
 ### git stash
 
 將工作目錄中尚未 commit 的修改(包含已加入暫存區)，暫時收納起來，讓工作區回到上一個 commit 後的乾淨狀態。
