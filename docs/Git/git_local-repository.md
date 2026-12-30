@@ -170,6 +170,33 @@ git show HEAD~1
 
 ### git bisect
 
+利用二元搜尋法來進行排查某個現象是在哪個 Commit ID 產生。
+
+```shell
+# 啟動二元搜尋模式
+git bisect start
+
+# 在目前的 HEAD 標記是壞的
+git bisect bad
+
+# 標記過去某個 commit hash / tag 是正確的
+git bisect good v1.2.0
+
+# 反覆測試並回饋結果，最後會到源頭
+git bisect good
+# git bisect bad
+
+# 結束排查回到原本分支
+git bisect reset
+```
+
+:::note 抓漏與歷史追溯的對應指令
+| -- | -- | -- |
+| 只知道「現象 / Bug」 | `git bisect` | 折半切換版本實測 |
+| 已知「檔案中的某幾行程式碼」 | `git blame` | 逐行標記最後修改者 |
+| 已知「某個函式名或特定字串」 | `git log -S "keyword"` | 搜尋程式碼增減紀錄 |
+:::
+
 ## 分支與多工目錄
 
 ### git branch
