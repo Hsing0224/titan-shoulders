@@ -112,7 +112,7 @@ git fetch -p
 ```shell
 git pull
 
-# 使用 rebase 來替代 merge，將本機未提交的 commit 移至遠端分支最新進度的上方
+# 使用 rebase 來替代 merge，將本機未提交的 Commit 移至遠端分支最新進度的上方
 git pull --rebase
 ```
 

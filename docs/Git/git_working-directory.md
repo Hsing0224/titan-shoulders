@@ -102,7 +102,7 @@ git clean -fd <路徑>
 
 #### 重置工作區
 
-想要回到最新 commit 狀態
+想要回到最新 Commit 狀態
 
 ```shell
 # 把已追蹤的檔案強制退回 HEAD 狀態

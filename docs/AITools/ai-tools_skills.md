@@ -285,7 +285,7 @@ caveman mode
 說明檔壓縮(AGENTS.md/CLAUDE.md)
 /caveman-compress
 
-極簡 commit message
+極簡 Commit Message
 /caveman-commit
 
 精準 code review

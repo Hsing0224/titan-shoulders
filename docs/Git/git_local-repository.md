@@ -52,10 +52,10 @@ git config --global fetch.prune true
 利用 alias 來客製指令
 
 ```shell
-# git amend，將暫存區的檔案加入上一個 commit 裡，且不修改原本的 commit 訊息
+# git amend，將暫存區的檔案加入上一個 Commit 裡，且不修改原本的 Commit 訊息
 git config --global alias.amend "commit --amend --no-edit"
 
-# git last，查看最近一次 commit 詳細內容
+# git last，查看最近一次 Commit 詳細內容
 git config --global alias.last "log -1 HEAD"
 ```
 
@@ -81,7 +81,7 @@ git commit -m "不打 -m 就會開啟編輯介面來輸入訊息"
 ```
 
 :::note 我還沒上車
-送出 `git commit` 後才發現有檔案漏加入，可以將檔案放置暫存區後輸入 `--amend` 參數，將檔案加入上一個 commit
+送出 `git commit` 後才發現有檔案漏加入，可以將檔案放置暫存區後輸入 `--amend` 參數，將檔案加入上一個 Commit
 
 ```shell
 git commit --amend
@@ -98,7 +98,7 @@ git commit --amend
 檢視提交歷史紀錄
 
 ```shell
-# 每一個 commit 以單行呈現
+# 每一個 Commit 以單行呈現
 git log --oneline
 
 # 檢視最近的 N 筆紀錄
@@ -108,10 +108,10 @@ git log -3
 git log --graph --oneline --all
 # --all 顯示 repo 內所有分支的歷史紀錄，沒加就只看得到當前分支的紀錄
 
-# 檢視每次 commit 修改了哪些程式碼
+# 檢視每次 Commit 修改了哪些程式碼
 git log -p
 
-# 搜尋包含關鍵字的 commit 訊息
+# 搜尋包含關鍵字的 Commit 訊息
 git log --grep="fix bug"
 ```
 
@@ -124,25 +124,25 @@ git config --global alias.lg "log --color --graph --pretty=format:'%Cred%h%Crese
 ```
 
 - `--color`: 強制輸出顏色
-- `--abbrev-commit`: 將 commit hash 縮短為前 7 碼
+- `--abbrev-commit`: 將 Commit Hash 縮短為前 7 碼
 - `--pretty=format:'...'`: 自訂輸出的欄位、排版、顏色
   - 顏色
   - Git 變數
-    - `%h`: commit hash 短代碼
+    - `%h`: Commit Hash 短代碼
     - `%d`: 分支
-    - `%s`: commit 標題
-    - `%cr`: commit 的相對時間
+    - `%s`: Commit 標題
+    - `%cr`: Commit 的相對時間
     - `%an`: 作者
 
 ### git show
 
-檢視指定的 commit 詳細內容
+檢視指定的 Commit 詳細內容
 
 ```shell
-# 檢視最近一次 commit 內容
+# 檢視最近一次 Commit 內容
 git show
 
-# 指令 commit hash
+# 指令 Commit Hash
 git show a1b2c3
 
 # 只看異動哪些檔案
@@ -151,7 +151,7 @@ git show --name-only
 # 只看異動幾行
 git show --stat
 
-# 檢視 HEAD 的前一個 commit
+# 檢視 HEAD 的前一個 Commit
 git show HEAD~1
 ```
 
@@ -168,7 +168,7 @@ git show HEAD~1
 
 ### git blame
 
-用於逐行檢視檔案內容，標示每一行最後是誰、哪一個 commit、於何時修改的。
+用於逐行檢視檔案內容，標示每一行最後是誰、哪一個 Commit、於何時修改的。
 
 ```shell
 git blame <file>
@@ -189,7 +189,7 @@ git bisect start
 # 在目前的 HEAD 標記是壞的
 git bisect bad
 
-# 標記過去某個 commit hash / tag 是正確的
+# 標記過去某個 Commit Hash / Tag 是正確的
 git bisect good v1.2.0
 
 # 反覆測試並回饋結果，最後會到源頭
@@ -281,7 +281,7 @@ git worktree remove ../hotfix
 :::tip
 
 - 同一個分支**不能**同時存在於兩個 Worktree 中
-- 如果有未 commit 的修改，Git 會阻止刪除動作。如果確定要刪除可以加上 `-f` 來強制刪除
+- 如果有未 Commit 的修改，Git 會阻止刪除動作。如果確定要刪除可以加上 `-f` 來強制刪除
   ```shell
     git worktree remove -f ../hotfix
   ```
@@ -292,7 +292,7 @@ git worktree remove ../hotfix
 
 該指令在 Git 同時掌管切換分支、不可逆的覆蓋檔案兩項職責。現在已經拆分成 `git switch` 與 `git restore` 來處理。
 
-- 移動 HEAD：切換分支或檢視過去某個 commit / tag
+- 移動 HEAD：切換分支或檢視過去某個 Commit / Tag
 - 還原檔案內容：捨棄工作區尚未暫存的變更
 
 | 舊指令                          | 現代對應指令                         | 用途                                                    |
@@ -300,9 +300,9 @@ git worktree remove ../hotfix
 | `git checkout <branch>`         | `git switch <branch>`                | 切換指定分支                                            |
 | `git checkout -b <new_branch>`  | `git switch -c <new_branch>`         | 建立並切換到新分支                                      |
 | `git checkout -`                | `git switch -`                       | 切回上一個分支                                          |
-| `git checkout <hash>`           | `git switch --detach <hash>`         | 進入分離 HEAD 模式，檢視特定 commit / tag               |
+| `git checkout <hash>`           | `git switch --detach <hash>`         | 進入分離 HEAD 模式，檢視特定 Commit / Tag               |
 | `git checkout -- <file>`        | `git restore <file>`                 | 捨棄尚未暫存區檔案                                      |
-| `git checkout <hash> -- <file>` | `git restore --source=<hash> <file>` | 從指定 commit / tag / branch 提取檔案覆蓋至目前工作目錄 |
+| `git checkout <hash> -- <file>` | `git restore --source=<hash> <file>` | 從指定 Commit / Tag / Branch 提取檔案覆蓋至目前工作目錄 |
 
 ## 整合與搬移
 
@@ -343,9 +343,9 @@ git commit
 如果為了讓線圖呈一直線，就可以使用 git rebase。<br />
 運作原理是：
 
-1. 先將此分支的 commit 暫存
+1. 先將此分支的 Commit 暫存
 2. 把分支的起始點移至目標分支最新的位置
-3. 再把暫存的 commit 依序放上去
+3. 再把暫存的 Commit 依序放上去
 
 :::note
 與 git merge 的觀念不一樣。<br />
@@ -353,28 +353,28 @@ git rebase 不是直接在 main 分支執行，而是先把分支的起始點移
 :::
 
 ```shell
-# 先確保 main 分支為最新狀態後，在自己分支，將該分支的 commit 起始點移至 main 最新的位置
+# 先確保 main 分支為最新狀態後，在自己分支，將該分支的 Commit 起始點移至 main 最新的位置
 git rebase main
 
-# 解完衝突，已經順利將分支的 commit 起始點接到 main 最新的位置
+# 解完衝突，已經順利將分支的 Commit 起始點接到 main 最新的位置
 git switch main
 git merge feat/login
 ```
 
 #### 互動模式
 
-使用 `git rebase -i <指定位置>`，來將當前到指定位置的 commit 做美化和整理。<br />
-互動模式時，commit 前會有操作指令。
+使用 `git rebase -i <指定位置>`，來將當前到指定位置的 Commit 做美化和整理。<br />
+互動模式時，Commit 前會有操作指令。
 
 - pick: 保留。不做任何修改，直接套用。
-- reword: 修改訊息。保留這個 commit 的檔案變更內容，但要修改 commit message。
-- edit: 暫停並編輯內容。可將此 commit 拆解多個更小的 commit，處理完後輸入 `git rebase --continue` 繼續。
-- squash: 合併 commit。融合至上一筆 commit 中，可以手動合併和編輯成一段新的訊息。
-- drop: 刪除。捨棄這個 commit。該 commit 的檔案變更和歷史紀錄皆會捨棄。
-- fixup: 靜默合併 commit。與 `squash` 一樣功能，差別在直接捨棄自己的 commit 訊息，只保留上一筆的訊息。
+- reword: 修改訊息。保留這個 Commit 的檔案變更內容，但要修改 Commit Message。
+- edit: 暫停並編輯內容。可將此 Commit 拆解多個更小的 Commit，處理完後輸入 `git rebase --continue` 繼續。
+- squash: 合併 Commit。融合至上一筆 Commit 中，可以手動合併和編輯成一段新的訊息。
+- drop: 刪除。捨棄這個 Commit。該 Commit 的檔案變更和歷史紀錄皆會捨棄。
+- fixup: 靜默合併 Commit。與 `squash` 一樣功能，差別在直接捨棄自己的 Commit 訊息，只保留上一筆的訊息。
 
 :::tip
-在互動模式下列出的 commit，上至下是舊到新的 commit
+在互動模式下列出的 Commit，上至下是舊到新的 Commit
 :::
 
 #### 衝突處理
@@ -456,7 +456,7 @@ git cherry-pick --abort
 
 ### git reset
 
-在本機拆除 commit 的指令。<br />
+在本機拆除 Commit 的指令。<br />
 以 HEAD 為指標，強制移動到過去某個特定版本。且退回時會將異動的檔案保留至工作區。
 
 ```shell
@@ -478,21 +478,21 @@ git reset 有三個參數，來決定執行指令後程式碼的處理方法
 ### git revert
 
 當變更已經推上遠端儲存庫，如果使用 git reset 會篡改歷史，導致團隊會有衝突且不知道該如何處理。<br />
-git revert 的概念為負負得正，會建立一個 commit 來覆蓋之前的變更，故紀錄是繼續往下走。
+git revert 的概念為負負得正，會建立一個 Commit 來覆蓋之前的變更，故紀錄是繼續往下走。
 
 ```shell
 git revert a1b2c3d
 
-# 撤銷上一個 commit
+# 撤銷上一個 Commit
 git revert HEAD
 ```
 
-:::note 撤銷上一個 commit 為什麼不是 HEAD^
-git reset 的退回上一個 commit 是使用 `git reset HEAD^`，為什麼 git revert 則是 `git revert HEAD`<br />
+:::note 撤銷上一個 Commit 為什麼不是 HEAD^
+git reset 的退回上一個 Commit 是使用 `git reset HEAD^`，為什麼 git revert 則是 `git revert HEAD`<br />
 這差別在兩個指令的語意：
 
-- git reset: 時光機，將 HEAD 回到哪一個 commit，故如果要回到前一個之前，是要跳到倒數第二個。
-- git revert: 把目標 commit 做反向操作。所以要回到上一個 commit，則是將最新的 commit 做反向操作。
+- git reset: 時光機，將 HEAD 回到哪一個 Commit，故如果要回到前一個之前，是要跳到倒數第二個。
+- git revert: 把目標 Commit 做反向操作。所以要回到上一個 Commit，則是將最新的 Commit 做反向操作。
   :::
 
 #### 連續 revert
@@ -507,21 +507,21 @@ git revert HEAD~3..HEAD
 - `A`: 起點，不包含。
 - `B`: 終點，包含。
 
-因此 `git revert HEAD~3..HEAD` 涵蓋了 3 個 commit 點：
+因此 `git revert HEAD~3..HEAD` 涵蓋了 3 個 Commit 點：
 
-- HEAD~2: 倒數第三個 commit
-- HEAD~1: 倒數第二個 commit
-- HEAD: 最新 commit
+- HEAD~2: 倒數第三個 Commit
+- HEAD~1: 倒數第二個 Commit
+- HEAD: 最新 Commit
 
-#### 先不用產生 commit
+#### 先不用產生 Commit
 
-`-n` (`--no-commit`) 會先把反轉的變更保留在暫存區，等確認後再自行 commit
+`-n` (`--no-commit`) 會先把反轉的變更保留在暫存區，等確認後再自行 Commit
 
 ```shell
 git revert -n a1b2c3d
 git revert -n f9e8d7c
 
-# 連續撤銷 3 個 commit 且暫時不建立 commit
+# 連續撤銷 3 個 Commit 且暫時不建立 Commit
 git revert -n HEAD~3..HEAD
 ```
 
@@ -596,7 +596,7 @@ git switch -c <原分支名稱> <hash>
 
 ### git stash
 
-將工作目錄中尚未 commit 的修改(包含已加入暫存區)，暫時收納起來，讓工作區回到上一個 commit 後的乾淨狀態。
+將工作目錄中尚未 Commit 的修改(包含已加入暫存區)，暫時收納起來，讓工作區回到上一個 Commit 後的乾淨狀態。
 
 ```shell
 # 將目前修改的檔案暫存

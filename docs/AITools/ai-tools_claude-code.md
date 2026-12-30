@@ -114,7 +114,7 @@ sidebar_label: Claude Code
 
 開發工具和 IDE 整合：
 
-- Worktree base ref: 工作樹基礎參考設定，預設為 `fresh` (全新/乾淨的工作區)，另一個為 `head` (基於當前分支的最新 commit 來建立工作區)
+- Worktree base ref: 工作樹基礎參考設定，預設為 `fresh` (全新/乾淨的工作區)，另一個為 `head` (基於當前分支的最新 Commit 來建立工作區)
 - Use auto mode during plan: 計劃階段使用自動模式
 - Open agents view by default: 開啟檢視代理程式
 - ← opens agents: 左箭頭開啟代理
