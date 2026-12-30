@@ -253,6 +253,20 @@ git worktree remove ../hotfix
 
 ### git checkout
 
+該指令在 Git 同時掌管切換分支、不可逆的覆蓋檔案兩項職責。現在已經拆分成 `git switch` 與 `git restore` 來處理。
+
+- 移動 HEAD：切換分支或檢視過去某個 commit / tag
+- 還原檔案內容：捨棄工作區尚未暫存的變更
+
+| 舊指令                          | 現代對應指令                         | 用途                                                    |
+| ------------------------------- | ------------------------------------ | ------------------------------------------------------- |
+| `git checkout <branch>`         | `git switch <branch>`                | 切換指定分支                                            |
+| `git checkout -b <new_branch>`  | `git switch -c <new_branch>`         | 建立並切換到新分支                                      |
+| `git checkout -`                | `git switch -`                       | 切回上一個分支                                          |
+| `git checkout <hash>`           | `git switch --detach <hash>`         | 進入分離 HEAD 模式，檢視特定 commit / tag               |
+| `git checkout -- <file>`        | `git restore <file>`                 | 捨棄尚未暫存區檔案                                      |
+| `git checkout <hash> -- <file>` | `git restore --source=<hash> <file>` | 從指定 commit / tag / branch 提取檔案覆蓋至目前工作目錄 |
+
 ## 整合與搬移
 
 ### git merge
